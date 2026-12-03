@@ -17,7 +17,7 @@ instagram_url: https://instagram.com/criasolera
 location: Sotogrande, Spain
 
 # Contact form. Paste the Web3Forms access key for info@solerapolo.com between the quotes.
-web3forms_key: "PASTE_WEB3FORMS_KEY_HERE"
+web3forms_key: "7cfc2676-92f5-4d26-b754-186cc9a475f2"
 
 # Jekyll
 permalink: pretty
