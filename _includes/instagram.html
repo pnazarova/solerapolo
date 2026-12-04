@@ -1,0 +1,15 @@
+{% if site.data.instagram.posts.size > 0 %}
+<section class="section" id="instagram">
+  <div class="container">
+    <div class="ig-head">
+      <p class="eyebrow">On Instagram</p>
+      <a class="link" href="{{ site.instagram_url }}">Follow @{{ site.instagram }}</a>
+    </div>
+    <div class="ig-grid">
+      {% for post in site.data.instagram.posts limit:3 %}<a class="photo" href="{{ post.link | default: site.instagram_url }}"><img src="{{ post.image }}" alt="{{ post.alt }}" loading="lazy"></a>
+      {% endfor %}
+    </div>
+    {% if site.data.instagram.note %}<p class="ig-note">{{ site.data.instagram.note }}</p>{% endif %}
+  </div>
+</section>
+{% endif %}
