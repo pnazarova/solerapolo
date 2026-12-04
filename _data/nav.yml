@@ -10,6 +10,8 @@ left:
     url: /horses/
 
 right:
+  - title: Owners
+    url: /owners/
   - title: Corporate
     url: /corporate/
 
@@ -24,6 +26,8 @@ all:
     url: /services/
   - title: Horses
     url: /horses/
+  - title: Owners
+    url: /owners/
   - title: Corporate
     url: /corporate/
   - title: Contact

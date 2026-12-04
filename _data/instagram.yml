@@ -1,0 +1,6 @@
+# The three Instagram pictures shown on the home page. Each one opens the Instagram profile.
+# Empty until the pictures are added; while it is empty the home page shows no Instagram section.
+# Each picture needs: image (path of the file under assets/img/instagram/) and alt (a short description).
+# Optional: link (a specific post); without it the picture opens the profile.
+
+posts: []

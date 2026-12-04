@@ -12,8 +12,16 @@
 - key: experiences
   label: Polo experiences and holidays
 - key: horses-for-sale
-  label: Horses for sale
+  label: Buying a horse
+- key: import-export
+  label: Import and export of horses
+- key: management
+  label: Team and string management
+- key: club-consulting
+  label: Club consulting
 - key: corporate
-  label: Corporate and leadership days
+  label: Corporate days
+- key: sponsorship
+  label: Sponsorship and support
 - key: quote
   label: A quote for something else
