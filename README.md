@@ -4,9 +4,10 @@ The website of Solera Polo, built with Jekyll and hosted on GitHub Pages at gith
 
 ## What is where
 
-- `index.html`, `about/`, `services/`, `horses/`, `corporate/`, `contact/`: the six pages. The text lives in these files.
+- `index.html`, `about/`, `services/`, `horses/`, `owners/`, `corporate/`, `contact/`: the seven pages. The text lives in these files.
 - `thank-you/`, `privacy/`, `404.html`: the utility pages.
 - `_data/prices.yml`: the horse rental prices and the conditions line. Change a number here and Services, Horses and Contact all update.
+- `_data/instagram.yml`: the latest Instagram posts for the home page; empty until the feed is connected.
 - `_data/nav.yml`: the menu. `_data/topics.yml`: the options in "I am interested in" on the contact form.
 - `_layouts/default.html`: the shell around every page (head, header, closing band, footer).
 - `_includes/`: the header, band, footer, prices block, form, and the SVG icons.
