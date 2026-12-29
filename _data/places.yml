@@ -3,7 +3,7 @@
 # months: the months in season, as numbers. The globe opens at the first place in this list that is in season now.
 # lat, lon: position on the map. look: where the globe turns to when the place is chosen. zoom: how close it comes.
 # side: on which side of its dot the name stands.
-# stay: optional, the accommodation available there.
+# stay: optional, a list of rooms (title, note, rooms with name, guests and text). Not used at the moment.
 
 - key: sotogrande
   name: Sotogrande
@@ -48,22 +48,6 @@
     - Chukkers
     - Polo holidays
     - Accommodation on site
-  stay:
-    title: Where you stay
-    note: Every apartment has an equipped kitchen and free wifi. Parking is free.
-    rooms:
-      - name: Suite
-        guests: 2 guests
-        text: On one floor, with a large terrace looking over the field and the sea.
-      - name: Two bedroom suite
-        guests: Up to 4 guests
-        text: Two separate bedrooms and two bathrooms around a private courtyard. For a family or two couples.
-      - name: Loft
-        guests: 2 guests
-        text: Everything on one floor, with a large private terrace.
-      - name: Duplex
-        guests: 2 guests
-        text: Bedroom upstairs, living room below, with a terrace that opens to the garden.
   links:
     - label: Plan your stay
       url: /contact/?topic=experiences&place=cadiz

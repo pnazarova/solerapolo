@@ -8,6 +8,8 @@ left:
     url: /services/
   - title: Horses
     url: /horses/
+  - title: Calendar
+    url: /calendar/
 
 right:
   - title: Owners
@@ -26,6 +28,12 @@ all:
     url: /services/
   - title: Horses
     url: /horses/
+  - title: Tournaments
+    url: /tournaments/
+  - title: Calendar
+    url: /calendar/
+  - title: Ladies polo
+    url: /calendar/ladies/
   - title: Owners
     url: /owners/
   - title: Corporate
