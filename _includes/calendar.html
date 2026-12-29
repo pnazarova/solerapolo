@@ -1,0 +1,33 @@
+{% comment %} Set cal_ladies or cal_limit before the include to show only ladies' tournaments, or only the next few. {% endcomment %}
+{% assign cal = site.data.calendar %}<div class="calendar" data-calendar{% if cal_limit %} data-limit="{{ cal_limit }}"{% endif %}>
+  {% unless cal_ladies or cal_limit %}<div class="cal-filter" role="group" aria-label="Show tournaments in" hidden>
+    <button type="button" data-show="" aria-pressed="true">All</button>
+    <button type="button" data-show="sotogrande" aria-pressed="false">Sotogrande</button>
+    <button type="button" data-show="cadiz" aria-pressed="false">Cádiz</button>
+  </div>
+  {% endunless %}{% for m in cal.months %}{% if cal_ladies %}{% assign cups = m.list | where: "ladies", true %}{% else %}{% assign cups = m.list %}{% endif %}{% if cups.size > 0 %}<section class="cal-month">
+    <h3>{{ m.name }}</h3>
+    <ul>
+      {% for t in cups %}{% if cal_ladies or t.abroad != true %}{% assign club = cal.clubs[t.club] %}{% capture about %}{{ t.name }}, {{ t.dates }} {{ cal.year }}, {{ club.name }}{% endcapture %}<li class="cup" data-place="{{ club.key }}" data-start="{{ t.start }}" data-end="{{ t.end }}">
+        <span class="cup-dates">{{ t.dates }}</span>
+        <span class="cup-name"><b>{{ t.name }}</b><span class="cup-tag" hidden></span><span class="cup-club">{% if t.series %}{{ t.series }} · {% endif %}{{ club.name }}, {{ club.place }}</span></span>
+        <span class="cup-level">{{ t.level }}</span>
+        <a class="link" href="/contact/?topic=pro-hire&tournament={{ about | url_encode }}" aria-label="{% if t.abroad %}Ask us about{% else %}Play{% endif %} {{ t.name }}, {{ t.dates }}">{% if t.abroad %}Ask us{% else %}Play this one{% endif %}</a>
+      </li>
+      {% endif %}{% endfor %}
+    </ul>
+  </section>
+  {% endif %}{% endfor %}{% if cal_ladies %}<section class="cal-month">
+    <h3>Later</h3>
+    <ul>
+      {% for t in cal.ladies_later %}{% capture about %}{{ t.name }}, {{ t.where }}{% endcapture %}<li class="cup">
+        <span class="cup-dates">{{ t.when }}</span>
+        <span class="cup-name"><b>{{ t.name }}</b><span class="cup-club">{{ t.where }}</span></span>
+        <span class="cup-level">Dates not announced yet</span>
+        <a class="link" href="/contact/?topic=pro-hire&tournament={{ about | url_encode }}" aria-label="Ask us about {{ t.name }}">Ask us</a>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}<p class="cal-note">Dates as published by the clubs. They can still change, so we confirm them with you first.</p>
+</div>

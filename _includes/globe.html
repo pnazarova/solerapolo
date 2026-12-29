@@ -1,0 +1,37 @@
+<div class="where" data-globe>
+  <div class="globe">
+    <div class="globe-box">
+      <canvas aria-hidden="true"></canvas>
+      {% for p in site.data.places %}<button class="globe-pin {{ p.side }}" type="button" tabindex="-1" aria-hidden="true" data-pin="{{ p.key }}">{{ p.name }}</button>
+      {% endfor %}
+    </div>
+    <p class="globe-tools"><span class="globe-hint">Drag to turn, or choose a name</span><button class="globe-out" type="button" hidden>See the whole globe</button></p>
+  </div>
+
+  <div class="spots">
+    {% for p in site.data.places %}<section class="spot" data-spot="{{ p.key }}" data-lat="{{ p.lat }}" data-lon="{{ p.lon }}" data-look="{{ p.look | join: ',' }}" data-zoom="{{ p.zoom }}" data-months="{{ p.months | join: ',' }}">
+      <h3><button class="spot-name" type="button" aria-expanded="true" aria-controls="spot-{{ p.key }}"><span class="spot-title">{{ p.name }}, {{ p.country }}</span><span class="spot-now" hidden>Now</span><span class="spot-dates">{{ p.dates }}</span></button></h3>
+      <div class="spot-body" id="spot-{{ p.key }}"><div class="spot-inner">
+        <p>{{ p.text }}</p>
+        <ul class="offers">
+          {% for o in p.offers %}<li>{{ o }}</li>
+          {% endfor %}
+        </ul>
+        {% if p.stay %}<div class="stay">
+          <p class="stay-title">{{ p.stay.title }}</p>
+          <dl>
+            {% for r in p.stay.rooms %}<div><dt>{{ r.name }} <span>{{ r.guests }}</span></dt><dd>{{ r.text }}</dd></div>
+            {% endfor %}
+          </dl>
+          <p class="stay-note">{{ p.stay.note }}</p>
+        </div>
+        {% endif %}<div class="links">{% for l in p.links %}<a class="link" href="{{ l.url }}">{{ l.label }}</a>{% endfor %}</div>
+      </div></div>
+    </section>
+    {% endfor %}<section class="spot spot-world">
+      <h3><a class="spot-name" href="/tournaments/"><span class="spot-title">Tournaments across the world</span><span class="spot-dates">All year</span></a></h3>
+      <p>Pro hire and horses for tournaments across Europe and Argentina, with the string travelling with us. Or either of us, Polina or Luis, travelling to any destination in the world.</p>
+      <div class="links"><a class="link" href="/tournaments/">Hire Luis or Polina</a><a class="link" href="/calendar/">Calendar {{ site.data.calendar.year }}</a></div>
+    </section>
+  </div>
+</div>
