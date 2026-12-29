@@ -38,3 +38,13 @@ On github.com, open the repository, choose Add file, then Upload files, and drag
 - The site sets no cookies and loads nothing from third parties except the form relay on submit, so no cookie banner is needed. Adding analytics later would change that.
 - Fonts are self hosted in `assets/fonts/` (Bodoni Moda and Jost, Open Font License). Bodoni Moda is used at 28px and above only.
 - Do not add a file named `.nojekyll`; it switches the build off.
+
+## Movement on the home page
+
+- `assets/js/mallet3d.js`: the 3D mallet and ball beside the headline. No library. Sizes, angles and timing are in SETTINGS at the top. To take it off, delete the line with `data-mallet3d` in `index.html`.
+- `assets/js/motion.js`: the gold mallet that draws itself in the closing band, the carousel picture that turns to colour, and the year on the globe.
+- `assets/js/globe.js`: the turning globe. **The places, their seasons, what is offered there and the accommodation are all in `_data/places.yml`**: change them there. The globe opens at the first place in that list that is in season this month. Coastlines are in `assets/js/globe-data.js` (Natural Earth, public domain).
+- `_data/calendar.yml`: the tournament calendar on `/calendar/`, `/calendar/ladies/` and the next three on `/tournaments/`. Each year, replace the dates there and the year at the top. Ladies tournaments get `ladies: true`; until there is one, the ladies page says its calendar is coming soon. The labels "Tournaments 2027" in `_data/places.yml` carry the year too.
+- The seasons are also written out on About and in the box on Contact; change them there as well.
+- Links to the contact form can carry a topic, a player and a place: `/contact/?topic=pro-hire&player=luis`, `/contact/?topic=experiences&place=cadiz`.
+- Everything stays still for visitors who have asked their device for less motion.
