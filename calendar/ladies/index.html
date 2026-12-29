@@ -1,0 +1,45 @@
+---
+layout: default
+calendar: true
+title: Ladies polo in Sotogrande, lessons and teams
+og_title: Ladies polo · Solera Polo
+description: Ladies polo with Polina Nazarova, 5 goal ladies player. Lessons for every level, a professional for your ladies or mixed team, and horses, in Sotogrande, Argentina or wherever you play.
+---
+<section class="page-intro">
+  <div class="container">
+    {% include calendar-tabs.html %}
+    <h1 class="h-display">Ladies polo, with a 5 goal player on your side.</h1>
+    <p class="lede">Polina plays ladies and mixed tournaments, among them the Open de France Féminin in Chantilly. She can teach you, play with you, or help you put a ladies team together.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container split">
+    <figure class="photo r32"><img src="/assets/img/ladies-match.jpg" alt="Polina Nazarova riding S Rama in a ladies match in Chantilly" width="800" height="534"></figure>
+    <div class="ladies-ways">
+      <article>
+        <h2 class="h-item">Learn</h2>
+        <p>Private and group lessons for every level, from your first time on a horse to match preparation.</p>
+        <a class="link" href="/contact/?topic=lessons">Book a lesson</a>
+      </article>
+      <article>
+        <h2 class="h-item">Play with Polina</h2>
+        <p>A professional for your ladies or mixed team, with our horses or without. Women have their own handicap in ladies polo: Polina's is 5 goals, and 1 goal in mixed.</p>
+        <a class="link" href="/contact/?topic=pro-hire&player=polina">Hire Polina</a>
+      </article>
+      <article>
+        <h2 class="h-item">Build a ladies team</h2>
+        <p>We find the players and the horses for your level and for the tournament you want to play.</p>
+        <a class="link" href="/contact/?topic=team-building">Get a quote</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="list">
+  <div class="container">
+    <h2 class="h-section">Ladies calendar {{ site.data.calendar.year }}</h2>
+    {% assign ladies_count = site.data.calendar.ladies_later.size %}{% for m in site.data.calendar.months %}{% assign cups = m.list | where: "ladies", true %}{% assign ladies_count = ladies_count | plus: cups.size %}{% endfor %}{% if ladies_count > 0 %}{% assign cal_ladies = true %}{% include calendar.html %}{% else %}<p class="cal-lede">Our ladies calendar for {{ site.data.calendar.year }} is coming soon. Until then, tell us when and where you would like to play and we will help you find the right tournament.</p>
+    <div class="links"><a class="link" href="/contact/?topic=pro-hire&tournament=ladies%20tournaments%20in%20{{ site.data.calendar.year }}">Ask about ladies tournaments</a></div>{% endif %}
+  </div>
+</section>
