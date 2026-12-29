@@ -1,0 +1,55 @@
+# The tournament calendar: /calendar/, /calendar/ladies/ and the next three on /tournaments/.
+# Change a date or add a tournament here and all three pages follow.
+#
+# clubs: the name shown for each club. key is what the place filter uses.
+# months: one block per month. dates is the text people read; start and end (year-month-day) let the page
+# mark the next tournament and fade the ones that are over.
+# ladies: true puts a tournament on the ladies page as well.
+# abroad: true keeps it off the Spanish calendar, so it shows on the ladies page only.
+# No prices here: entry fees are set by the clubs.
+
+year: 2027
+
+clubs:
+  ayala:
+    name: Ayala Polo Club
+    place: Sotogrande
+    key: sotogrande
+  trafalgar:
+    name: Trafalgar Polo Club
+    place: Cádiz
+    key: cadiz
+
+months:
+  - name: March
+    list:
+      - {name: "Copa de Pascua", dates: "26 and 27 March", start: "2027-03-26", end: "2027-03-27", club: trafalgar, level: "0 to 2 goals"}
+  - name: April
+    list:
+      - {name: "Copa Primavera", dates: "10 and 11 April", start: "2027-04-10", end: "2027-04-11", club: trafalgar, level: "0 to 2 goals"}
+  - name: May
+    list:
+      - {name: "Copa Bienvenida", dates: "18 to 23 May", start: "2027-05-18", end: "2027-05-23", club: ayala, level: "6 to 8 goals"}
+      - {name: "Copa Ke Sotogrande", dates: "25 to 30 May", start: "2027-05-25", end: "2027-05-30", club: ayala, level: "6 to 8 goals"}
+  - name: June
+    list:
+      - {name: "Copa Joseph McMicking", dates: "2 to 13 June", start: "2027-06-02", end: "2027-06-13", club: ayala, level: "6 to 8 goals"}
+      - {name: "Open de España", dates: "16 to 27 June", start: "2027-06-16", end: "2027-06-27", club: ayala, level: "6 to 8 goals"}
+  - name: July
+    list:
+      - {name: "Copa Memorial Manuel Prado y Colón de Carvajal", dates: "30 June to 11 July", start: "2027-06-30", end: "2027-07-11", club: ayala, level: "6 to 8 goals"}
+      - {name: "Copa Memorial Fundador Enrique Zobel", dates: "30 June to 11 July", start: "2027-06-30", end: "2027-07-11", club: ayala, level: "10 to 12 goals"}
+      - {name: "Copa de Bronce", series: "56º Torneo Internacional de Polo", dates: "26 to 31 July", start: "2027-07-26", end: "2027-07-31", club: ayala, level: "6 to 8, 10 to 12 and 20 to 22 goals"}
+  - name: August
+    list:
+      - {name: "Copa de Plata", series: "56º Torneo Internacional de Polo", dates: "2 to 14 August", start: "2027-08-02", end: "2027-08-14", club: ayala, level: "6 to 8, 10 to 12 and 20 to 22 goals"}
+      - {name: "Copa de Oro", series: "56º Torneo Internacional de Polo", dates: "16 to 28 August", start: "2027-08-16", end: "2027-08-28", club: ayala, level: "6 to 8, 10 to 12 and 20 to 22 goals"}
+  - name: September
+    list:
+      - {name: "Copa San Enrique de Guadiaro", dates: "1 to 5 September", start: "2027-09-01", end: "2027-09-05", club: ayala, level: "6 to 8 goals"}
+      - {name: "Copa Despedida", dates: "8 to 12 September", start: "2027-09-08", end: "2027-09-12", club: ayala, level: "6 to 8 goals"}
+
+# Ladies page only: tournaments whose dates the organisers have not announced yet, for example
+#   - {name: "Name of the tournament", when: "Autumn", where: "Club, country"}
+# While this list is empty and no tournament above has ladies: true, the ladies page says the calendar is coming soon.
+ladies_later: []

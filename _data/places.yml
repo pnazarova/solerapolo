@@ -1,0 +1,111 @@
+# The places on the globe on the home page. Change a text, a season or an offer here.
+#
+# months: the months in season, as numbers. The globe opens at the first place in this list that is in season now.
+# lat, lon: position on the map. look: where the globe turns to when the place is chosen. zoom: how close it comes.
+# side: on which side of its dot the name stands.
+# stay: optional, the accommodation available there.
+
+- key: sotogrande
+  name: Sotogrande
+  country: Spain
+  dates: March to November
+  months: [3, 4, 5, 6, 7, 8, 9, 10, 11]
+  lat: 36.28
+  lon: -5.28
+  look: [36.25, -5.7]
+  zoom: 9
+  side: right
+  text: Our base for the European season and the months around it, at the polo clubs of Sotogrande.
+  offers:
+    - Lessons
+    - Horses per chukker
+    - Pro hire
+    - Tournaments
+    - Corporate days
+    - Polo holidays
+  links:
+    - label: Book a lesson
+      url: /contact/?topic=lessons
+    - label: See the prices
+      url: /services/#rental
+    - label: Tournaments 2027
+      url: /calendar/?place=sotogrande
+
+- key: cadiz
+  name: Cádiz
+  country: Spain
+  dates: Pre season February to April · Post season November and December
+  months: [2, 3, 4, 11, 12]
+  lat: 36.23
+  lon: -6.07
+  look: [36.25, -5.7]
+  zoom: 9
+  side: left
+  text: The weeks before and after the main Spanish season. Play, practise and stay in one place, with the field outside the door and the beach a minute's walk away.
+  offers:
+    - Tournaments, 0 to 2 goals
+    - Lessons
+    - Chukkers
+    - Polo holidays
+    - Accommodation on site
+  stay:
+    title: Where you stay
+    note: Every apartment has an equipped kitchen and free wifi. Parking is free.
+    rooms:
+      - name: Suite
+        guests: 2 guests
+        text: On one floor, with a large terrace looking over the field and the sea.
+      - name: Two bedroom suite
+        guests: Up to 4 guests
+        text: Two separate bedrooms and two bathrooms around a private courtyard. For a family or two couples.
+      - name: Loft
+        guests: 2 guests
+        text: Everything on one floor, with a large private terrace.
+      - name: Duplex
+        guests: 2 guests
+        text: Bedroom upstairs, living room below, with a terrace that opens to the garden.
+  links:
+    - label: Plan your stay
+      url: /contact/?topic=experiences&place=cadiz
+    - label: Book a lesson
+      url: /contact/?topic=lessons&place=cadiz
+    - label: Tournaments 2027
+      url: /calendar/?place=cadiz
+
+- key: pilar
+  name: Pilar
+  country: Argentina
+  dates: November and December · February and March
+  months: [11, 12, 2, 3]
+  lat: -34.46
+  lon: -58.91
+  look: [-33.8, -61.6]
+  zoom: 4.6
+  side: right
+  text: The Mecca of polo itself.
+  offers:
+    - Polo holidays
+    - Pro hire
+    - Horses for tournaments
+  links:
+    - label: Plan your trip
+      url: /contact/?topic=experiences&place=pilar
+
+- key: rio-cuarto
+  name: Río Cuarto
+  country: Argentina
+  dates: December and January
+  months: [12, 1]
+  lat: -33.13
+  lon: -64.35
+  look: [-33.8, -61.6]
+  zoom: 4.6
+  side: left
+  text: Luis's hometown, a polo destination in its own right and home to Don Ercole, the Magrini family's world renowned embryo centre.
+  offers:
+    - Polo holidays
+    - Pro hire
+    - Horses for tournaments
+  links:
+    - label: Plan your trip
+      url: /contact/?topic=experiences&place=rio-cuarto
