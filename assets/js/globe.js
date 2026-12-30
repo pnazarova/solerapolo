@@ -1,6 +1,7 @@
 /* Solera Polo · the turning globe on the home page.
    Drag it to turn it. Choose a place, on the globe or in the list, and it turns there, comes closer
-   and opens the card. It starts at the place that is in season now. The places themselves are in
+   and opens the card. On a phone the four names stand in one row under the globe and the cards lie on
+   top of each other, so nothing on the page moves. It starts at the place that is in season now. The places themselves are in
    _data/places.yml, the coastlines in globe-data.js. Draws only while something moves. */
 (function () {
   'use strict';
@@ -28,7 +29,7 @@
     };
     s.v = vector(s.lon, s.lat);
     el.classList.toggle('in-season', s.now);
-    el.querySelector('.spot-now').hidden = !s.now;
+    Array.prototype.forEach.call(el.querySelectorAll('.spot-now'), function (n) { n.hidden = !s.now; });
     return s;
   });
   var open = null;
@@ -43,14 +44,16 @@
     });
   }
 
-  /* one card closes while another opens: keep what was pressed where it is, so the page does not jump */
-  function hold(el) {
-    var top = el.getBoundingClientRect().top, until = performance.now() + (still.matches ? 0 : 560);
-    (function keep() {
-      var d = el.getBoundingClientRect().top - top;
-      if (Math.abs(d) > 0.5) { window.scrollBy({ top: d, left: 0, behavior: 'instant' }); }
-      if (performance.now() < until) { requestAnimationFrame(keep); }
-    })();
+  /* on a computer one card closes while another opens. The old one closes at once and the page is set
+     right in the same moment, so what was pressed stays where it is. A phone needs none of this. */
+  var phone = window.matchMedia('(max-width:820px)');
+
+  function change(spot, el) {
+    if (phone.matches) { show(spot); return; }
+    var top = el.getBoundingClientRect().top;
+    show(spot);
+    var d = el.getBoundingClientRect().top - top;
+    if (Math.abs(d) > 0.5) { window.scrollBy({ top: d, left: 0, behavior: 'instant' }); }
   }
 
   root.classList.add('ready');
@@ -58,7 +61,7 @@
 
   if (!ctx || !data) {
     root.classList.add('no-globe');
-    spots.forEach(function (s) { s.button.addEventListener('click', function () { show(open === s ? null : s); hold(s.button); }); });
+    spots.forEach(function (s) { s.button.addEventListener('click', function () { change(open === s && !phone.matches ? null : s, s.button); }); });
     return;
   }
 
@@ -245,9 +248,9 @@
   function whole(s) { return { lon: s.look.lon + (s.lat > 0 ? -14 : 12), lat: s.look.lat * 0.45, zoom: 1 }; }
 
   function choose(s, onGlobe) {
-    show(s);
-    hold(onGlobe ? box : s.button);
+    change(s, onGlobe ? box : s.button);
     travel(s.look);
+    if (phone.matches) { return; }
     /* if the card has opened below the edge of the screen, bring it up.
        After a choice on the globe, wait until the globe has arrived. */
     setTimeout(function () {
