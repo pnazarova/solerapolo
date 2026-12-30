@@ -10,8 +10,9 @@
 
   <div class="spots">
     {% for p in site.data.places %}<section class="spot" data-spot="{{ p.key }}" data-lat="{{ p.lat }}" data-lon="{{ p.lon }}" data-look="{{ p.look | join: ',' }}" data-zoom="{{ p.zoom }}" data-months="{{ p.months | join: ',' }}">
-      <h3><button class="spot-name" type="button" aria-expanded="true" aria-controls="spot-{{ p.key }}"><span class="spot-title">{{ p.name }}, {{ p.country }}</span><span class="spot-now" hidden>Now</span><span class="spot-dates">{{ p.dates }}</span></button></h3>
+      <h3><button class="spot-name" type="button" aria-expanded="true" aria-controls="spot-{{ p.key }}"><span class="spot-title">{{ p.name }}<span class="spot-country">, {{ p.country }}</span></span><span class="spot-now" hidden>Now</span><span class="spot-dates">{{ p.dates }}</span></button></h3>
       <div class="spot-body" id="spot-{{ p.key }}"><div class="spot-inner">
+        <p class="spot-when"><span class="spot-now" hidden>Now</span>{{ p.country }}, {{ p.dates | replace: 'Pre season', 'pre season' | replace: 'Post season', 'post season' }}</p>
         <p>{{ p.text }}</p>
         <ul class="offers">
           {% for o in p.offers %}<li>{{ o }}</li>
